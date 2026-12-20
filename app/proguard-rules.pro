@@ -1,0 +1,4 @@
+-keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
+-keep class com.rakovar.cyberos.core.plugin.** { *; }
+-keep class com.rakovar.cyberos.core.common.model.** { *; }
+-keep class com.rakovar.cyberos.nativebridge.RakovarNativeBridge { native <methods>; }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RAKOVAR CYBER OS</string>
+    <string name="app_subtitle">ULTIMATE EDITION</string>
+    <string name="authorized_notice">Только для собственного оборудования и систем с явным разрешением на тестирование.</string>
+    <string name="search_placeholder">Поиск по 48 модулям, устройствам, инструментам…</string>
+    <string name="quick_scan">Быстрый аудит</string>
+    <string name="mode_simple">Простой</string>
+    <string name="mode_pro">Профессиональный</string>
+    <string name="mode_expert">Экспертный</string>
+    <string name="status_available">Доступна</string>
+    <string name="status_permission">Требует разрешения</string>
+    <string name="status_pairing">Требует сопряжения</string>
+    <string name="status_privileged">Требует системных привилегий</string>
+    <string name="status_external">Требует внешнего оборудования</string>
+    <string name="status_unsupported">Не поддерживается устройством</string>
+    <string name="status_unchecked">Не проверена</string>
+    <string name="no_data">Нет данных — запустите сканирование</string>
+</resources>
