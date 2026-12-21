@@ -42,7 +42,7 @@ class WiFiLabEngine(private val context: Context) {
     }
 
     fun buildWifiQrString(ssid: String, password: String, security: String = "WPA"): String =
-        "WIFI:T:$security;S:${ssid.replace(";", "\;")};P:${password.replace(";", "\;")};;"
+        "WIFI:T:$security;S:${ssid.replace(";", "\\;")};P:${password.replace(";", "\\;")};;"
 
     private fun mapResult(r: ScanResult): WifiNetworkItem {
         val caps = r.capabilities.orEmpty()
