@@ -40,8 +40,7 @@ fun NetworkLabScreen(onBack: () -> Unit) {
                             scope.launch {
                                 val (ok, ms) = engine.pingHost(targetHost.trim())
                                 val dns = engine.resolveDns(targetHost.trim())
-                                outputLog = "Ping $targetHost: ${if (ok) "Доступен ($ms мс)" else "Нет ответа ($ms мс)"}
-DNS: ${dns.joinToString(", ").ifBlank { "-" }}"
+                                outputLog = "Ping $targetHost: ${if (ok) "Доступен ($ms мс)" else "Нет ответа ($ms мс)"}\nDNS: ${dns.joinToString(", ").ifBlank { "-" }}"
                             }
                         }) { Text("Ping + DNS") }
 
@@ -50,8 +49,7 @@ DNS: ${dns.joinToString(", ").ifBlank { "-" }}"
                                 val ports = listOf(22, 53, 80, 443, 554, 1883, 8080, 8123)
                                 val res = engine.probeTcpPorts(targetHost.trim(), ports)
                                 val open = res.filterValues { it }.keys
-                                outputLog = "TCP-проверка $targetHost (${ports.joinToString(",")}):
-Открытые порты: ${open.joinToString(", ").ifEmpty { "не обнаружены" }}"
+                                outputLog = "TCP-проверка $targetHost (${ports.joinToString(",")}):\nОткрытые порты: ${open.joinToString(", ").ifEmpty { "не обнаружены" }}"
                             }
                         }) { Text("Порты") }
 
@@ -59,10 +57,7 @@ DNS: ${dns.joinToString(", ").ifBlank { "-" }}"
                             scope.launch {
                                 engine.inspectTlsCertificate(targetHost.trim())
                                     .onSuccess { c ->
-                                        outputLog = "TLS ${c.protocol} (${c.cipherSuite})
-Subject: ${c.subject}
-Issuer: ${c.issuer}
-Valid until: ${c.validUntil}"
+                                        outputLog = "TLS ${c.protocol} (${c.cipherSuite})\nSubject: ${c.subject}\nIssuer: ${c.issuer}\nValid until: ${c.validUntil}"
                                     }
                                     .onFailure { e -> outputLog = "TLS ошибка: ${e.message}" }
                             }
