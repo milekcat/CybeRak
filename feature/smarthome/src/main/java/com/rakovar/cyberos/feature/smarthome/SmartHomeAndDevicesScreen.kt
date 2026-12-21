@@ -24,13 +24,7 @@ object SsdpDiscoveryClient {
     suspend fun discover(timeoutMs: Int = 2500): List<String> = withContext(Dispatchers.IO) {
         val found = linkedSetOf<String>()
         runCatching {
-            val msg = "M-SEARCH * HTTP/1.1
-HOST: 239.255.255.250:1900
-MAN: "ssdp:discover"
-MX: 2
-ST: ssdp:all
-
-"
+            val msg = "M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: \"ssdp:discover\"\r\nMX: 2\r\nST: ssdp:all\r\n\r\n"
             DatagramSocket().use { sock ->
                 sock.soTimeout = timeoutMs
                 val data = msg.toByteArray()
@@ -83,9 +77,7 @@ fun SmartHomeAndDevicesScreen(module: ModuleId, onBack: () -> Unit) {
                                 log = "Выполняется SSDP/UPnP поиск в LAN…"
                                 val res = SsdpDiscoveryClient.discover()
                                 log = if (res.isEmpty()) "SSDP-устройства не ответили (проверьте Wi-Fi LAN)."
-                                else "Найдено SSDP-устройств (${res.size}):
-" + res.joinToString("
-")
+                                else "Найдено SSDP-устройств (${res.size}):\n" + res.joinToString("\n")
                             }
                         }) { Text("SSDP / UPnP поиск") }
 
